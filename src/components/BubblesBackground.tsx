@@ -1,6 +1,17 @@
 "use client";
 import { useRef, useEffect } from "react";
 
+type Bubble = {
+  x: number;
+  y: number;
+  r: number;
+  dx: number;
+  dy: number;
+  color: string;
+  iridescence: number;
+  opacity: number;
+};
+
 function randomColor() {
   // Iridescent bubble color stops
   const stops = [
@@ -15,7 +26,7 @@ function randomColor() {
   return stops[Math.floor(Math.random() * stops.length)];
 }
 
-function createBubble(width: number, height: number) {
+function createBubble(width: number, height: number): Bubble {
   const r = 40 + Math.random() * 60;
   return {
     x: Math.random() * width,
@@ -31,7 +42,7 @@ function createBubble(width: number, height: number) {
 
 export default function BubblesBackground({ bubbleCount = 12 }: { bubbleCount?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -42,12 +53,12 @@ export default function BubblesBackground({ bubbleCount = 12 }: { bubbleCount?: 
     let height = canvas.height = window.innerHeight;
     let bubbles = Array.from({ length: bubbleCount }, () => createBubble(width, height));
 
-    function drawBubble(b: any) {
+    function drawBubble(b: Bubble) {
       if (!ctx) return;
       ctx.save();
       ctx.globalAlpha = b.opacity;
       // Bubble body
-      let grad = ctx.createRadialGradient(b.x, b.y, b.r * 0.2, b.x, b.y, b.r);
+      const grad = ctx.createRadialGradient(b.x, b.y, b.r * 0.2, b.x, b.y, b.r);
       grad.addColorStop(0, "rgba(255,255,255,0.7)");
       grad.addColorStop(0.4, b.color);
       grad.addColorStop(1, "rgba(0,0,0,0)");
@@ -67,7 +78,7 @@ export default function BubblesBackground({ bubbleCount = 12 }: { bubbleCount?: 
     function animate() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
-      for (let b of bubbles) {
+      for (const b of bubbles) {
         b.x += b.dx;
         b.y += b.dy;
         // Wrap or respawn bubbles
@@ -87,7 +98,7 @@ export default function BubblesBackground({ bubbleCount = 12 }: { bubbleCount?: 
     };
     window.addEventListener("resize", handleResize);
     return () => {
-      cancelAnimationFrame(animationRef.current!);
+      if (animationRef.current !== undefined) cancelAnimationFrame(animationRef.current);
       window.removeEventListener("resize", handleResize);
     };
   }, [bubbleCount]);

@@ -19,7 +19,7 @@ A modern, animated website for Cognify, showcasing hands-free assistive technolo
 - **Animations**: Framer Motion
 - **3D Graphics**: Three.js, React Three Fiber
 - **Icons**: Heroicons
-- **Deployment**: Vercel-ready
+- **Deployment**: GitHub Pages, as a static export (see [Deploy](#deploy))
 
 ## 📋 Prerequisites
 
@@ -51,3 +51,9 @@ npm run dev
 # or
 yarn dev
 ```
+
+## Deploy
+
+`npm run build` writes a static copy of the site to `out/`. `.github/workflows/deploy.yml` builds and publishes it to GitHub Pages on every push to `main`. In the repository's Settings, under Pages, the source must be set to "GitHub Actions".
+
+On `<user>.github.io/<repo>/` the workflow passes the `/<repo>` prefix to the build through `NEXT_PUBLIC_BASE_PATH`. With a custom domain the prefix is empty and nothing else changes.

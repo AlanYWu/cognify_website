@@ -1,25 +1,14 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
+import logo from "../../public/cognify-logo.png";
 import BubblesBackground from "@/components/BubblesBackground";
 
 
 
 export default function Home() {
-  // Generate animated particle data only once on the client
-  const particles = useMemo(() =>
-    Array.from({ length: 18 }).map(() => ({
-      cx: Math.random() * 1440,
-      cy: Math.random() * 900,
-      r: Math.random() * 3 + 2,
-      opacity: 0.18 + Math.random() * 0.2,
-      values: `${Math.random() * 900};${Math.random() * 900};${Math.random() * 900}`,
-      dur: `${6 + Math.random() * 6}s`,
-    })),
-    []
-  );
-
   const [burst, setBurst] = useState(false);
 
   return (
@@ -76,7 +65,7 @@ export default function Home() {
             className="relative z-10 cursor-pointer"
           >
             <Image
-              src="/cognify-logo.png"
+              src={logo}
               alt="Cognify Logo"
               width={600}
               height={338}
@@ -95,17 +84,20 @@ export default function Home() {
           Empowering minds. Transforming possibilities.<br />
           Hands-free assistive technology for a smarter, more accessible world.
         </motion.p>
-        <motion.a
-          href="#contact"
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 1 }}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.97 }}
-          className="inline-block px-10 py-4 rounded-full bg-gradient-to-r from-[#5f5fff] via-[#a259ff] to-[#5f5fff] text-black font-bold text-lg shadow-xl transition-transform duration-200 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-[#a259ff]/40"
         >
-          Get in Touch
-        </motion.a>
+          <Link
+            href="/contact"
+            className="inline-block px-10 py-4 rounded-full bg-gradient-to-r from-[#5f5fff] via-[#a259ff] to-[#5f5fff] text-black font-bold text-lg shadow-xl transition-transform duration-200 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-[#a259ff]/40"
+          >
+            Get in Touch
+          </Link>
+        </motion.div>
       </section>
       {/* Overview Section */}
       <section id="overview" className="w-full flex flex-col items-center py-24 px-4 relative">
@@ -210,7 +202,7 @@ export default function Home() {
           </div>
           <div className="bg-white/5 rounded-2xl p-6 shadow-lg border border-[#a259ff]/30 flex flex-col items-center">
             <h3 className="text-lg font-bold mb-1 text-[#a259ff]">Ashee B Bansaal</h3>
-            <p className="text-white/80 text-center">CS and ECE major at Cornell, developed patented AI technology for women's safety.</p>
+            <p className="text-white/80 text-center">CS and ECE major at Cornell, developed patented AI technology for women&apos;s safety.</p>
           </div>
           <div className="bg-white/5 rounded-2xl p-6 shadow-lg border border-[#5f5fff]/30 flex flex-col items-center">
             <h3 className="text-lg font-bold mb-1 text-[#5f5fff]">Sidhya Pathak</h3>
@@ -218,7 +210,7 @@ export default function Home() {
           </div>
           <div className="bg-white/5 rounded-2xl p-6 shadow-lg border border-[#5f5fff]/30 flex flex-col items-center">
             <h3 className="text-lg font-bold mb-1 text-[#5f5fff]">Natalie Yeung</h3>
-            <p className="text-white/80 text-center">CE and BME major at Cornell, presented research on gait analysis in Huntington's disease.</p>
+            <p className="text-white/80 text-center">CE and BME major at Cornell, presented research on gait analysis in Huntington&apos;s disease.</p>
           </div>
         </div>
       </section>
