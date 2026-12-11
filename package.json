@@ -16,10 +16,10 @@
     "@react-three/fiber": "^9.2.0",
     "framer-motion": "^12.23.0",
     "lottie-react": "^2.4.1",
-    "next": "15.3.5",
+    "next": "^15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "swiper": "^11.2.10",
+    "swiper": "^14.5.0",
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.178.0"
   },
@@ -30,7 +30,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.3.5",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
