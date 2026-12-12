@@ -17,3 +17,22 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Dashes that travel along the lines of the How It Works diagram, in the direction the
+   signal goes. Visitors who ask for reduced motion get still lines. */
+.signal-flow {
+  stroke-dasharray: 5 7;
+  animation: signal-flow 1.1s linear infinite;
+}
+
+@keyframes signal-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-flow {
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import SignalPath from "@/components/SignalPath";
 
 const steps = [
   {
@@ -58,10 +59,7 @@ export default function HowItWorksPage() {
           transition={{ delay: 0.7, duration: 1, ease: "easeOut" }}
           className="w-full md:w-1/2 flex items-center justify-center"
         >
-          {/* Animated 3D/process diagram placeholder */}
-          <div className="w-64 h-64 rounded-full bg-gradient-to-tr from-[#5f5fff]/60 via-[#a259ff]/60 to-[#00fff0]/60 flex items-center justify-center animate-pulse shadow-2xl">
-            <span className="text-3xl font-bold text-white/80">[Diagram]</span>
-          </div>
+          <SignalPath />
         </motion.div>
       </div>
     </main>
