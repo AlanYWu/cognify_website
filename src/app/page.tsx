@@ -221,6 +221,7 @@ export default function Home() {
           <p>Seeking pilot partners to test and refine the technology.<br />
           Inviting collaborators from neuroscience, engineering, and user experience fields.<br />
           Encouraging investment to accelerate development and deployment.</p>
+          <p className="mt-6">So far: a $1,500 award at a Beijing startup competition, and a place in the SSG Accelerator with mentorship from the Polsky Center at the University of Chicago.</p>
         </div>
         <div className="text-xl font-bold text-[#a259ff] mt-4">Cognify aims to revolutionize independence for individuals with mobility impairments, offering transformative technology that enhances quality of life.</div>
       </section>
