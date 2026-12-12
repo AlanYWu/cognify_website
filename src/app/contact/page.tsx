@@ -1,7 +1,27 @@
 "use client";
 import { motion } from "framer-motion";
+import { useState, type FormEvent } from "react";
+
+// The site is static, so nothing on a server can receive a form. Sending hands the message to
+// the visitor's own email app, addressed here. The address is kept in two parts so it is not in
+// the page as plain text for address harvesters; to route messages elsewhere, change this line.
+const INBOX = { user: "ayw34", host: "cornell.edu" };
 
 export default function ContactPage() {
+  const [opened, setOpened] = useState(false);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const subject = `Cognify inquiry from ${name}`;
+    const body = `${message}\n\n${name}\n${email}`;
+    window.location.href = `mailto:${INBOX.user}@${INBOX.host}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
+  }
+
   return (
     <main className="min-h-screen bg-black text-white flex flex-col items-center py-20 px-4 relative overflow-x-hidden">
       <motion.h1
@@ -13,6 +33,7 @@ export default function ContactPage() {
         Contact Cognify
       </motion.h1>
       <motion.form
+        onSubmit={handleSubmit}
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 1, ease: "easeOut" }}
@@ -21,17 +42,28 @@ export default function ContactPage() {
         <motion.input
           whileFocus={{ scale: 1.03, boxShadow: "0 0 16px #5f5fff" }}
           type="text"
+          name="name"
+          required
+          autoComplete="name"
+          aria-label="Your name"
           placeholder="Your Name"
           className="rounded-lg px-4 py-3 bg-white/10 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-[#5f5fff] transition"
         />
         <motion.input
           whileFocus={{ scale: 1.03, boxShadow: "0 0 16px #a259ff" }}
           type="email"
+          name="email"
+          required
+          autoComplete="email"
+          aria-label="Your email"
           placeholder="Your Email"
           className="rounded-lg px-4 py-3 bg-white/10 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-[#a259ff] transition"
         />
         <motion.textarea
           whileFocus={{ scale: 1.03, boxShadow: "0 0 16px #00fff0" }}
+          name="message"
+          required
+          aria-label="Your message"
           placeholder="Your Message"
           rows={5}
           className="rounded-lg px-4 py-3 bg-white/10 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-[#00fff0] transition resize-none"
@@ -44,7 +76,20 @@ export default function ContactPage() {
         >
           Send Message
         </motion.button>
+        <p className="text-base text-white/80" role="status">
+          {opened ? (
+            <>
+              Your email app should now show the message, ready to send. If nothing opened, write to{" "}
+              <span className="font-bold text-white">
+                {INBOX.user}@{INBOX.host}
+              </span>
+              .
+            </>
+          ) : (
+            "Sending opens your email app with the message filled in."
+          )}
+        </p>
       </motion.form>
     </main>
   );
-} 
+}

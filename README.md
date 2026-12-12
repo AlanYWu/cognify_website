@@ -57,3 +57,7 @@ yarn dev
 `npm run build` writes a static copy of the site to `out/`. `.github/workflows/deploy.yml` builds and publishes it to GitHub Pages on every push to `main`. In the repository's Settings, under Pages, the source must be set to "GitHub Actions".
 
 On `<user>.github.io/<repo>/` the workflow passes the `/<repo>` prefix to the build through `NEXT_PUBLIC_BASE_PATH`. With a custom domain the prefix is empty and nothing else changes.
+
+## Contact form
+
+The site has no server, so the form on `/contact` opens the visitor's email app with the message filled in. The receiving address is `INBOX` at the top of `src/app/contact/page.tsx`.
